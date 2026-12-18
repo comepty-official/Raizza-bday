@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>r41lwk • Raizza</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+
+<body>
+  <div class="pull-to-sky" id="pullToSky" aria-hidden="true">
+    <span class="pull-to-sky-icon">↓</span>
+    <span class="pull-to-sky-text" id="pullToSkyText">Pull down for sky</span>
+  </div>
+
+  <main class="ig-app" id="igApp">
+    <header class="ig-header">
+      <a class="ig-back-btn" href="question.html" aria-label="Back to questions">←</a>
+      <h1 class="ig-username" id="profileUsername">r41lwk</h1>
+      <button class="ig-previe-btn" id="previeBtn" type="button" hidden>go to previe</button>
+    </header>
+
+    <section class="ig-profile-info">
+      <div class="ig-avatar-wrap">
+        <img class="ig-avatar" id="profileAvatar" src="memory2.jpg" alt="Aizza profile photo" />
+      </div>
+
+      <div class="ig-stats">
+        <div class="ig-stat">
+          <span class="ig-stat-num" id="statPosts">4</span>
+          <span class="ig-stat-label">posts</span>
+        </div>
+        <div class="ig-stat">
+          <span class="ig-stat-num" id="statFollowers">10M</span>
+          <span class="ig-stat-label">followers</span>
+        </div>
+        <div class="ig-stat">
+          <span class="ig-stat-num" id="statFollowing">1</span>
+          <span class="ig-stat-label">following</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ig-bio">
+      <div class="ig-name-row">
+        <span class="ig-display-name" id="profileName">Aizza</span>
+        <span class="ig-pronouns" id="profilePronouns">she/her</span>
+      </div>
+      <p class="ig-bio-text" id="profileBio">4 videos I love about you.</p>
+    </section>
+
+    <section class="ig-actions">
+      <button class="ig-follow-btn" id="followBtn" type="button">Follow</button>
+    </section>
+
+    <div class="ig-tab-bar">
+      <div class="ig-tab is-active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z" />
+        </svg>
+        <span>Videos</span>
+      </div>
+    </div>
+
+    <section class="ig-grid" id="videoGrid" aria-label="4 videos"></section>
+  </main>
+
+  <!-- Video Player Modal -->
+  <div class="ig-modal" id="videoModal" hidden>
+    <div class="ig-modal-backdrop" id="modalBackdrop"></div>
+    <div class="ig-modal-card" role="dialog" aria-modal="true">
+      <div class="ig-modal-header">
+        <span class="ig-modal-handle" id="modalHandle">r41lwk</span>
+        <button class="ig-modal-close" id="modalCloseBtn" type="button" aria-label="Close video">✕</button>
+      </div>
+
+      <div class="ig-modal-media">
+        <video id="modalVideo" controls playsinline loop></video>
+      </div>
+
+      <div class="ig-modal-footer">
+        <div class="ig-modal-actions">
+          <button class="ig-like-btn" id="modalLikeBtn" type="button" aria-label="Like video">♡</button>
+          <span class="ig-like-label" id="modalLikeLabel">0 likes</span>
+        </div>
+        <p class="ig-modal-caption" id="modalCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sky Transformation Overlay -->
+  <div class="sky-curtain" id="skyCurtain" aria-hidden="true">
+    <div class="sky-curtain-ring"></div>
+    <div class="sky-curtain-label">Entering the Sky...</div>
+  </div>
+
+  <script src="profile.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Raizza</title>
+
+  <!-- General & Link Preview Meta -->
+  <meta name="description" content="A birthday memory deck, questions, profile, and sky experience made for Raizza." />
+  <meta name="theme-color" content="#ff2e55" />
+
+  <!-- Open Graph (Instagram / Link Previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Comepty" />
+  <meta property="og:title" content="Happy Birthday, Raizza" />
+  <meta property="og:description" content="A birthday memory deck, questions, profile, and sky experience made for Raizza." />
+  <meta property="og:image" content="raizza2.jpg" />
+  <meta property="og:image:alt" content="Raizza birthday preview" />
+
+  <!-- Discord Embed Meta -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Happy Birthday, Raizza" />
+  <meta name="twitter:description" content="A birthday memory deck, questions, profile, and sky experience made for Raizza." />
+  <meta name="twitter:image" content="raizza2.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Screen 1: Opening Card -->
+  <section class="entry-screen" id="entryScreen" aria-label="Birthday Welcome Screen">
+    <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+    <div class="entry-content">
+      <h1 class="entry-title">
+        Happy<br />
+        Birthday,<br />
+        Raizza
+      </h1>
+
+      <button class="enter-btn" id="enterBtn" type="button">
+        Click to Continue
+      </button>
+
+      <div class="enter-sub">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <span>Play Music &amp; Enter</span>
+      </div>
+    </div>
+
+    <p class="sound-hint">Turn on sound for the best experience</p>
+  </section>
+
+  <!-- Screen 2: Instagram-Style Memory Deck -->
+  <main class="memories-wrapper ig-theme" id="memoriesWrapper">
+    <button class="next-page-btn" id="nextPageBtn" type="button">
+      Next Page →
+    </button>
+
+    <header class="ig-topbar">
+      <div class="ig-user">
+        <span class="ig-avatar" id="igAvatar"><img src="raizza2.jpg" alt="raizza" /></span>
+        <div class="ig-user-meta">
+          <span class="ig-handle" id="igHandle">raizza</span>
+          <span class="ig-sublabel" id="igSublabel">Birthday Archive</span>
+        </div>
+      </div>
+      <span class="ig-counter" id="igCounter">1 / 7</span>
+    </header>
+
+    <div class="bg-title" id="bgTitle" aria-hidden="true">RAIZZA</div>
+
+    <svg class="liquid-transition" id="liquidTransition" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path id="liquidPath" d="M 100 0 L 100 0 L 100 100 L 100 100 Z" fill="#ffd6e9" />
+    </svg>
+
+    <div class="deck-stage" id="deckStage"></div>
+
+    <div class="deck-controls">
+      <button class="deck-nav" id="prevBtn" type="button" aria-label="Previous card">←</button>
+      <div class="deck-dots" id="deckDots"></div>
+      <button class="deck-nav" id="nextBtn" type="button" aria-label="Next card">→</button>
+    </div>
+  </main>
+
+  <script src="customization.js" defer></script>
+  <script src="functions.js" defer></script>
+</body>
+</html>

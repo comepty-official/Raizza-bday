@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Questions for Raizza</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="question.css" />
+</head>
+<body>
+  <main class="q-stage" id="qStage">
+
+         
+    <div class="q-orb q-orb-1" aria-hidden="true"></div>
+    <div class="q-orb q-orb-2" aria-hidden="true"></div>
+         <div class="q-ghost-stack" id="qGhostStack" aria-hidden="true"></div>
+    <section class="q-card" id="qCard" aria-live="polite">
+      <div class="q-top">
+        <span class="q-badge">@raizza</span>
+        <span class="q-progress" id="qProgress">1 / 20</span>
+      </div>
+
+      <h1 class="q-title" id="qTitle">Raizza do you love me?</h1>
+      <p class="q-hint" id="qHint">Pick an answer below.</p>
+
+      <div class="q-arena" id="qArena">
+        <button class="q-btn q-btn-yes" id="yesBtn" type="button">Yes</button>
+        <button class="q-btn q-btn-no" id="noBtn" type="button">No</button>
+        <div class="q-choices" id="qChoices" hidden></div>
+      </div>
+
+      <div class="q-note" id="qNote"></div>
+    </section>
+
+    <section class="q-game" id="qGame" hidden>
+      <div class="q-game-top">
+        <span class="q-badge">Mini Game</span>
+        <span class="q-game-score" id="qGameScore">0 / 10</span>
+      </div>
+      <h2 class="q-game-title">Tap the targets</h2>
+      <p class="q-game-sub">Pop every one to reveal a word about you.</p>
+      <div class="q-game-field" id="qGameField"></div>
+      <div class="q-game-words" id="qGameWords"></div>
+    </section>
+
+    <section class="q-done" id="qDone" hidden>
+      <span class="q-badge">All Done</span>
+      <h2 class="q-title">Happy Birthday Raizza</h2>
+      <p class="q-hint" id="qSummary"></p>
+      <div class="q-done-actions">
+        <button class="q-next-btn" id="nextPageBtn" type="button">Next</button>
+        <a class="q-replay-link" href="index.html">Back to Memories</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="question.js" defer></script>
+</body>
+</html>

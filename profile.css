@@ -1,0 +1,520 @@
+:root {
+  --bg: #0b1014;
+  --surface: #121920;
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f5f7fa;
+  --muted: #98a2b3;
+  --accent: #0095f6;
+  --heart: #ff2e55;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Pull-to-Sky Indicator */
+.pull-to-sky {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(18, 25, 32, 0.92);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #e0f2fe;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.pull-to-sky.is-armed {
+  background: rgba(14, 116, 144, 0.95);
+  border-color: #fde047;
+  color: #ffffff;
+}
+
+.pull-to-sky-icon {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.pull-to-sky.is-armed .pull-to-sky-icon {
+  transform: rotate(180deg);
+}
+
+.ig-app {
+  width: min(100%, 480px);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg);
+  transform-origin: 50% 18%;
+  will-change: transform, opacity, filter;
+}
+
+.ig-app.is-warping {
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+  transform: translateY(46vh) scale(1.45) rotateX(18deg);
+  opacity: 0;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.ig-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 54px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(11, 16, 20, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.ig-back-btn {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.45rem;
+  line-height: 1;
+  padding: 4px;
+}
+
+.ig-username {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ig-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 16px 12px;
+}
+
+.ig-avatar-wrap {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+}
+
+.ig-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg);
+  display: block;
+}
+
+.ig-stats {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.ig-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ig-stat-num {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.ig-stat-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.ig-bio {
+  padding: 0 16px 14px;
+}
+
+.ig-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ig-display-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.ig-pronouns {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.ig-bio-text {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: rgba(245, 247, 250, 0.92);
+}
+
+.ig-actions {
+  padding: 0 16px 16px;
+}
+
+.ig-follow-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.ig-follow-btn:active {
+  transform: scale(0.98);
+}
+
+.ig-follow-btn.is-following {
+  background: #25303a;
+  color: #4ade80;
+}
+
+.ig-tab-bar {
+  display: flex;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ig-tab {
+  flex: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+.ig-tab svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* 2x2 Reel Grid */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px 0 28px;
+}
+
+.ig-tile {
+  position: relative;
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.ig-tile-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.ig-tile:active .ig-tile-thumb {
+  transform: scale(0.97);
+}
+
+.ig-tile-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: linear-gradient(165deg, #1b242d, #0f151b);
+}
+
+.ig-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.08) 38%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  color: #ffffff;
+  text-align: left;
+  pointer-events: none;
+}
+
+.ig-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.ig-tile-duration {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.ig-reel-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  padding-left: 2px;
+}
+
+.ig-tile-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Full Video Player Modal */
+.ig-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.ig-modal[hidden] {
+  display: none;
+}
+
+.ig-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.ig-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(96vw, 420px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.ig-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ig-modal-handle {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ig-modal-close {
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.ig-modal-media {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.ig-modal-media video {
+  width: 100%;
+  height: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+  background: #000000;
+}
+
+.ig-modal-footer {
+  padding: 12px 14px 16px;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+.ig-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.ig-like-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ig-like-btn.is-liked {
+  color: var(--heart);
+}
+
+.ig-like-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ig-modal-caption {
+  font-size: 0.9rem;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+/* Sky Transformation Overlay */
+.sky-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #38bdf8 0%, #1e1b4b 58%, #070b1a 100%);
+  clip-path: circle(0% at 50% 0%);
+  opacity: 0;
+  pointer-events: none;
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.sky-curtain.is-active {
+  opacity: 1;
+  clip-path: circle(155% at 50% 45%);
+}
+
+.sky-curtain-ring {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2px solid rgba(253, 224, 71, 0.75);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.7);
+  animation: curtainPulse 0.7s ease-out infinite alternate;
+}
+
+.sky-curtain-label {
+  position: relative;
+  z-index: 2;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes curtainPulse {
+  from { transform: scale(0.92); opacity: 0.65; }
+  to   { transform: scale(1.25); opacity: 1; }
+}
+
+
+
+.ig-previe-btn {
+  margin-left: auto;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(0, 149, 246, 0.18);
+  color: #e0f2fe;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  animation: previeFadeIn 0.35s ease forwards;
+}
+
+.ig-previe-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@keyframes previeFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
